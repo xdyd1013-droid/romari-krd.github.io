@@ -65,7 +65,7 @@ dialog input,dialog textarea{width:100%;font:inherit;padding:11px 14px;margin-to
 <button class="go" id="send" type="submit">Отправить заказ</button><div class="msg" id="msg" role="status"></div></form></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-var ORDER_URL="",BOT_URL="";
+var ORDER_URL="https://functions.yandexcloud.net/d4eo03qempotbisudbnf",BOT_URL="https://max.ru/id231228230495_bot";
 function done(m,j){if(BOT_URL&&j&&j.id){m.textContent="Заказ №"+j.id+" создан, но пока не принят. Чтобы он ушёл флористу, подтвердите номер в MAX: нажмите кнопку, в боте нажмите «Начать» и «Поделиться номером».";var a=document.createElement("a");a.href=BOT_URL+"/start/"+j.id;a.target="_blank";a.rel="noopener";a.textContent="Подтвердить номер в MAX";a.style.cssText="display:block;text-align:center;margin-top:12px;padding:13px;border-radius:999px;background:#4a4545;color:#fef0d3;text-decoration:none;font-weight:500";m.appendChild(a)}else m.textContent="Заказ отправлен. Мы скоро свяжемся с вами."}
 var F=[{id:"rose",n:"Роза 60 см",p:280,c:0xd9435e},{id:"peon",n:"Пионовидная роза",p:280,c:0xf2a7bb},{id:"tul",n:"Тюльпан",p:170,c:0xff7fa3},{id:"ger",n:"Гербера",p:220,c:0xff8c42},{id:"eus",n:"Эустома",p:300,c:0xb59cf2},{id:"lil",n:"Лилия",p:400,c:0xfff0f3},{id:"hyd",n:"Гортензия",p:700,c:0x9fb8f2},{id:"gyp",n:"Гипсофила",p:200,c:0xffffff}];
 var W=[{n:"Крафт",p:250,c:0xc9a27a},{n:"Матовая плёнка",p:150,c:0xf3e8e1},{n:"Тишью",p:50,c:0xf6c9d6}];
