@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Собери свой букет — РоМари</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--bg:#fef0d3;--bg2:#fbe6bd;--ink:#4a4545;--soft:#6e6666;--pink:#e9a3b4;--rose:#a84a63;--line:#e9c9a6;color-scheme:only light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:#fef0d3!important}*{box-sizing:border-box}
+body{margin:0;background:#fef0d3!important;color:var(--ink);font:400 1.0625rem/1.55 Jost,system-ui,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 24px 60px}
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.top a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--pink)}
+h1{font-size:clamp(2rem,5vw,3rem)}
+.app{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+#cv{width:100%;height:min(72vh,600px);border-radius:24px;background:radial-gradient(circle at 50% 40%,#fff8e6,#fbe6bd);cursor:grab;touch-action:none;position:relative}
+#cv canvas{display:block;width:100%;height:100%;border-radius:24px}
+.hint{text-align:center;color:var(--soft);font-size:.9rem;margin-top:8px}
+h2{font-size:1.7rem;margin:22px 0 8px}h2:first-child{margin-top:0}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.dot{width:20px;height:20px;border-radius:50%;border:1px solid rgba(74,69,69,.3);flex:none}
+.row .nm{flex:1}.row small{color:var(--soft)}
+button{font:inherit;cursor:pointer}
+.q{width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.n{min-width:22px;text-align:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:9px 16px;border-radius:999px;border:1px solid var(--pink);background:transparent;color:var(--ink)}
+.opt.on{background:var(--ink);color:#fef0d3;border-color:var(--ink)}
+.sum{margin-top:22px;padding:18px 20px;border-radius:18px;background:var(--bg2)}
+.sum div{display:flex;justify-content:space-between;color:var(--soft)}
+.sum .t{font-family:"Cormorant Garamond",serif;font-size:1.9rem;color:var(--ink);margin-top:6px}
+.go{width:100%;margin-top:14px;padding:14px;border-radius:999px;border:0;background:var(--rose);color:#fff;font-weight:500}
+.go:disabled{opacity:.5}
+.rs{background:none;border:0;color:var(--soft);text-decoration:underline;margin-top:8px}
+dialog{width:min(480px,94vw);border:0;border-radius:20px;background:#fef0d3;color:var(--ink);padding:26px}
+dialog::backdrop{background:rgba(74,69,69,.5)}
+dialog label{display:block;margin-top:12px;font-size:.95rem;color:var(--soft)}
+dialog input,dialog textarea{width:100%;font:inherit;padding:11px 14px;margin-top:4px;border:1px solid var(--line);border-radius:12px;background:#fff8e8;color:#4a4545}
+.x{float:right;background:none;border:0;font-size:1.6rem;color:var(--ink)}
+.msg{margin-top:12px;color:var(--rose)}
+.beta{display:inline-block;margin-left:10px;padding:2px 11px;border-radius:999px;background:var(--pink);color:#4a4545;font:500 .8rem Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+@media(max-width:800px){.app{grid-template-columns:1fr}#cv{height:50vh}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a href="index.html">← РоМари</a><span>Краснодар · +7 918 123-85-66</span></div>
+<h1>Собери свой букет <span class="beta">Beta</span></h1>
+<p style="color:var(--soft);margin:8px 0 24px">Добавляйте цветы, выбирайте упаковку и крутите букет мышью или пальцем. Флорист соберёт его максимально близко к тому, что вы видите.</p>
+<div class="app">
+<div><div id="cv"></div><div class="hint">Потяните, чтобы повернуть · колесо мыши, чтобы приблизить</div></div>
+<div>
+<h2>Цветы</h2><div id="fl"></div>
+<h2>Упаковка</h2><div class="opts" id="wr"></div>
+<h2>Лента</h2><div class="opts" id="rb"></div>
+<div class="sum"><div><span>Цветов в букете</span><span id="cn">0</span></div><div><span>Цветы</span><span id="s1">0 ₽</span></div><div><span>Упаковка и лента</span><span id="s2">0 ₽</span></div><div class="t"><span>Итого</span><span id="tt">0 ₽</span></div></div>
+<button class="go" id="go" type="button">Заказать этот букет</button>
+<button class="rs" id="rs" type="button">Сбросить</button>
+<p style="font-size:.9rem;color:var(--soft)">Цена ориентировочная, окончательную стоимость и доставку подтвердит флорист.</p>
+</div></div></div>
+<dialog id="dlg"><button class="x" id="cl" type="button" aria-label="Закрыть">×</button><h2>Оформление заказа</h2>
+<form id="f"><label>Ваше имя<input name="name" required></label><label>Телефон<input name="phone" type="tel" required placeholder="+7"></label><label>Адрес доставки или «самовывоз»<input name="address" required></label><label>Дата и время<input name="when" required placeholder="Например, завтра в 15:00"></label><label>Пожелания<textarea name="comment" rows="2"></textarea></label>
+<button class="go" id="send" type="submit">Отправить заказ</button><div class="msg" id="msg" role="status"></div></form></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+var ORDER_URL="",BOT_URL="";
+function done(m,j){if(BOT_URL&&j&&j.id){m.textContent="Заказ №"+j.id+" создан, но пока не принят. Чтобы он ушёл флористу, подтвердите номер в MAX: нажмите кнопку, в боте нажмите «Начать» и «Поделиться номером».";var a=document.createElement("a");a.href=BOT_URL+"/start/"+j.id;a.target="_blank";a.rel="noopener";a.textContent="Подтвердить номер в MAX";a.style.cssText="display:block;text-align:center;margin-top:12px;padding:13px;border-radius:999px;background:#4a4545;color:#fef0d3;text-decoration:none;font-weight:500";m.appendChild(a)}else m.textContent="Заказ отправлен. Мы скоро свяжемся с вами."}
+var F=[{id:"rose",n:"Роза 60 см",p:280,c:0xd9435e},{id:"peon",n:"Пионовидная роза",p:280,c:0xf2a7bb},{id:"tul",n:"Тюльпан",p:170,c:0xff7fa3},{id:"ger",n:"Гербера",p:220,c:0xff8c42},{id:"eus",n:"Эустома",p:300,c:0xb59cf2},{id:"lil",n:"Лилия",p:400,c:0xfff0f3},{id:"hyd",n:"Гортензия",p:700,c:0x9fb8f2},{id:"gyp",n:"Гипсофила",p:200,c:0xffffff}];
+var W=[{n:"Крафт",p:250,c:0xc9a27a},{n:"Матовая плёнка",p:150,c:0xf3e8e1},{n:"Тишью",p:50,c:0xf6c9d6}];
+var B=[{n:"Розовая",c:0xe58aa4},{n:"Белая",c:0xffffff},{n:"Бордовая",c:0x8a2a43},{n:"Зелёная",c:0x6c8a5a}];
+var RIB=50,q={rose:3,peon:2,gyp:1},wi=0,bi=0;
+var $=function(s){return document.querySelector(s)};
+var fmt=function(n){return n.toLocaleString("ru-RU")+" ₽"};
+var hex=function(c){return "#"+("000000"+c.toString(16)).slice(-6)};
+F.forEach(function(f){q[f.id]=q[f.id]||0});
+/* 3D */
+var el=$("#cv"),R,S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,50),G=new THREE.Group(),SG=new THREE.SphereGeometry(1,14,10),drag=false,lx=0,ly=0;
+try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});el.appendChild(R.domElement)}catch(e){el.innerHTML='<p style="padding:30px">Ваш браузер не показывает 3D, но заказ можно собрать списком справа.</p>'}
+C.position.set(0,.3,7);C.lookAt(0,.1,0);S.add(new THREE.AmbientLight(0xffffff,.8));var dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(3,5,4);S.add(dl);S.add(G);G.rotation.x=.25;
+function M(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o||{}))}
+function ell(g,c,sx,sy,sz,x,y,z,rx,ry,rz){var m=new THREE.Mesh(SG,M(c));m.scale.set(sx,sy,sz);m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);g.add(m)}
+function ring(g,n,r,c,sx,sy,sz,y,t){for(var i=0;i<n;i++){var a=i/n*6.283;ell(g,c,sx,sy,sz,Math.cos(a)*r,y,Math.sin(a)*r,0,-a,t)}}
+function head(id,c){var g=new THREE.Group();
+if(id=="rose"){ell(g,c,.14,.12,.14,0,.02,0);ring(g,6,.1,c,.12,.07,.09,.03,.5);ring(g,5,.05,c,.08,.07,.07,.07,.9)}
+else if(id=="peon"){ell(g,c,.16,.13,.16,0,.02,0);ring(g,8,.12,c,.12,.06,.1,.02,.3);ring(g,6,.07,c,.1,.06,.08,.06,.6)}
+else if(id=="tul"){ell(g,c,.12,.2,.12,0,.12,0);ring(g,5,.05,c,.2,.05,.07,.12,1.3)}
+else if(id=="ger"){ring(g,16,.17,c,.15,.02,.025,0,.08);ring(g,10,.1,0xffb36b,.12,.02,.025,.02,.15);ell(g,0x5a3a22,.07,.04,.07,0,.03,0)}
+else if(id=="eus"){ell(g,c,.12,.1,.12,0,.02,0);ring(g,6,.1,c,.1,.08,.1,.01,.6);ring(g,5,.06,c,.08,.07,.08,.06,.8)}
+else if(id=="lil"){ring(g,6,.14,c,.24,.025,.07,.02,.4);ring(g,6,.1,0xf6a6bd,.14,.02,.04,.04,.5);ell(g,0xe86a8a,.04,.05,.04,0,.07,0)}
+else if(id=="hyd"){for(var k=0;k<16;k++){var a=k*2.4,r=Math.sqrt(k/16)*.22;ell(g,k%3?c:0xc5d4fa,.085,.085,.085,Math.cos(a)*r,Math.sqrt(1-k/20)*.12,Math.sin(a)*r)}}
+else{for(var k=0;k<10;k++){var a=k*2.4,r=Math.sqrt(k/10)*.2;ell(g,c,.04,.04,.04,Math.cos(a)*r,(k%3)*.05,Math.sin(a)*r)}}
+return g}
+function build(){while(G.children.length)G.remove(G.children[0]);
+var by=F.map(function(f){var a=[];for(var i=0;i<q[f.id];i++)a.push(f);return a}),L=[],more=true;
+while(more){more=false;by.forEach(function(a){if(a.length){L.push(a.shift());more=true}})}
+var n=L.length,rm=.16*Math.sqrt(n);
+L.forEach(function(f,i){var a=i*2.39996,r=Math.min(1.1,.16*Math.sqrt(i+.5)),y=.95-r*r*.7-(f.id=="gyp"?.12:0),x=Math.cos(a)*r,z=Math.sin(a)*r;
+var h=head(f.id,f.c);h.position.set(x,y,z);h.rotation.order="YXZ";h.rotation.y=-a;h.rotation.z=-r*.9;G.add(h);
+var p=new THREE.Vector3(x,y,z),b=new THREE.Vector3(x*.12,-1.5,z*.12),d=b.clone().sub(p),len=d.length(),s=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,len,6),M(0x5e8a52));
+s.position.copy(p.clone().add(b).multiplyScalar(.5));s.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());G.add(s)});
+if(n){var lc=Math.min(12,3+Math.floor(n/2));for(var k=0;k<lc;k++){var a=k/lc*6.283+.3,r=rm+.1,y=.95-r*r*.7-.04;ell(G,0x5e8a52,.26,.03,.12,Math.cos(a)*r,y,Math.sin(a)*r,0,-a,-.5)}
+var rt=Math.max(.6,rm+.28),w=new THREE.Mesh(new THREE.CylinderGeometry(rt,.1,1.9,28,1,true),M(W[wi].c,{side:THREE.DoubleSide,roughness:.9,flatShading:true,transparent:true,opacity:.93}));w.position.y=-.55;G.add(w);
+var rr=.1+.65/1.9*(rt-.1)+.015,rg=new THREE.Mesh(new THREE.TorusGeometry(rr,.035,8,32),M(B[bi].c));rg.rotation.x=Math.PI/2;rg.position.y=-.85;G.add(rg)}}
+function size(){if(!R)return;var w=el.clientWidth,h=el.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
+function loop(){if(!R)return;if(!drag)G.rotation.y+=.004;R.render(S,C);requestAnimationFrame(loop)}
+el.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId)});
+el.addEventListener("pointermove",function(e){if(!drag)return;G.rotation.y+=(e.clientX-lx)*.01;G.rotation.x=Math.max(-.2,Math.min(.8,G.rotation.x+(e.clientY-ly)*.005));lx=e.clientX;ly=e.clientY});
+el.addEventListener("pointerup",function(){drag=false});
+el.addEventListener("wheel",function(e){e.preventDefault();C.position.z=Math.max(4,Math.min(10,C.position.z+e.deltaY*.005))},{passive:false});
+window.addEventListener("resize",size);
+/* UI */
+function nf(){return F.reduce(function(s,f){return s+q[f.id]},0)}
+function s1(){return F.reduce(function(s,f){return s+q[f.id]*f.p},0)}
+function ui(){$("#fl").innerHTML=F.map(function(f){return '<div class="row"><span class="dot" style="background:'+hex(f.c)+'"></span><span class="nm">'+f.n+' <small>'+fmt(f.p)+'</small></span><button class="q" type="button" data-id="'+f.id+'" data-d="-1" aria-label="Меньше">−</button><span class="n">'+q[f.id]+'</span><button class="q" type="button" data-id="'+f.id+'" data-d="1" aria-label="Больше">+</button></div>'}).join("");
+$("#wr").innerHTML=W.map(function(w,i){return '<button type="button" class="opt'+(i==wi?' on':'')+'" data-w="'+i+'">'+w.n+' · '+fmt(w.p)+'</button>'}).join("");
+$("#rb").innerHTML=B.map(function(b,i){return '<button type="button" class="opt'+(i==bi?' on':'')+'" data-b="'+i+'">'+b.n+'</button>'}).join("");
+var a=nf(),t=s1()+(a?W[wi].p+RIB:0);$("#cn").textContent=a;$("#s1").textContent=fmt(s1());$("#s2").textContent=fmt(a?W[wi].p+RIB:0);$("#tt").textContent=fmt(t);$("#go").disabled=!a;build()}
+$("#fl").onclick=function(e){var b=e.target.closest(".q");if(!b)return;var id=b.dataset.id,v=q[id]+ +b.dataset.d;if(v<0||(v>q[id]&&nf()>=45))return;q[id]=v;ui()};
+$("#wr").onclick=function(e){var b=e.target.closest(".opt");if(b){wi=+b.dataset.w;ui()}};
+$("#rb").onclick=function(e){var b=e.target.closest(".opt");if(b){bi=+b.dataset.b;ui()}};
+$("#rs").onclick=function(){F.forEach(function(f){q[f.id]=0});ui()};
+$("#go").onclick=function(){$("#msg").textContent="";$("#dlg").showModal()};
+$("#cl").onclick=function(){$("#dlg").close()};
+function items(){var a=F.filter(function(f){return q[f.id]}).map(function(f){return{n:f.n,q:q[f.id],s:q[f.id]*f.p}});a.push({n:"Упаковка: "+W[wi].n,q:1,s:W[wi].p},{n:"Лента: "+B[bi].n.toLowerCase(),q:1,s:RIB});return a}
+function text(o){return "Свой букет с сайта РоМари\n"+o.items.map(function(i){return i.n+" × "+i.q+" = "+fmt(i.s)}).join("\n")+"\nИтого: "+fmt(o.total)+"\nИмя: "+o.name+"\nТелефон: "+o.phone+"\nАдрес: "+o.address+"\nКогда: "+o.when+(o.comment?"\nПожелания: "+o.comment:"")}
+$("#f").onsubmit=function(e){e.preventDefault();var f=e.target,it=items(),o={name:f.name.value,phone:f.phone.value,address:f.address.value,when:f.when.value,comment:f.comment.value,items:it,total:it.reduce(function(s,i){return s+i.s},0)},m=$("#msg"),g=$("#send");g.disabled=true;m.textContent="Отправляем…";
+function fb(){try{navigator.clipboard.writeText(text(o))}catch(x){}m.textContent="Не удалось отправить автоматически. Текст заказа скопирован: отправьте его в MAX на +7 918 123-85-66.";g.disabled=false}
+if(!ORDER_URL)return fb();
+fetch(ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;return r.json().catch(function(){return{}})}).then(function(j){done(m,j);g.disabled=false}).catch(fb)};
+size();ui();loop();
+</script>
+</body>
+</html>
